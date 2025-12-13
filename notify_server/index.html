@@ -1,0 +1,14 @@
+<html>
+    <head>
+        <title>SSE</title>
+    </head>
+    <body>
+        <h1>SSE</h1>
+        <script lang="javascript">
+            const eventSource = new EventSource('/events');
+            eventSource.onmessage = (event) => {
+                console.log("Got: ", event.data);
+            }
+        </script>
+    </body>
+</html>

@@ -1,5 +1,5 @@
 use anyhow::Result;
-use chat::{AppConfig, get_router};
+use notify_server::get_router;
 use tokio::net::TcpListener;
 use tracing::{info, level_filters::LevelFilter};
 use tracing_subscriber::{self, fmt::Layer, layer::SubscriberExt, util::SubscriberInitExt, Layer as _};
@@ -10,10 +10,8 @@ async fn main() -> Result<()> {
     let layer = Layer::new().with_filter(LevelFilter::INFO);
     tracing_subscriber::registry().with(layer).init();
     
-    let config = AppConfig::load()?;
-    let port = config.server.port;
-    let addr = format!("0.0.0.0:{}", port);
-    let app = get_router(config);
+    let addr = "0.0.0.0:6687";
+    let app = get_router();
 
     let listener = TcpListener::bind(&addr).await?;
     info!("Listening on: {}", addr);
